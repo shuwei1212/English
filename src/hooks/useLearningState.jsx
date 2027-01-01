@@ -2,6 +2,12 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { loadState, saveState, defaultState, parseImport, exportJSON } from '../utils/storage.js';
 import { dateKey } from '../utils/statistics.js';
 
+function yesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return dateKey(d);
+}
+
 const Ctx = createContext(null);
 export function useStore() {
   const v = useContext(Ctx);
@@ -34,6 +40,8 @@ export function StoreProvider({ children }) {
     completedSet: new Set(state.completedGrammar),
     learnedTodaySet: new Set(Object.entries(state.learnedAt || {}).filter(([, d]) => d === dateKey()).map(([id]) => id)),
     completedTodaySet: new Set(Object.entries(state.completedGrammarAt || {}).filter(([, d]) => d === dateKey()).map(([id]) => id)),
+    learnedYesterdaySet: new Set(Object.entries(state.learnedAt || {}).filter(([, d]) => d === yesterdayKey()).map(([id]) => id)),
+    completedYesterdaySet: new Set(Object.entries(state.completedGrammarAt || {}).filter(([, d]) => d === yesterdayKey()).map(([id]) => id)),
 
     updateSettings(patch) { mutate((s) => { s.settings = { ...s.settings, ...patch }; return s; }); },
 

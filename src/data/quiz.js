@@ -14,16 +14,18 @@ function distractors(item, pool, key, n = 3) {
 }
 
 // 每題格式：{kind:'choice'|'input'|'listen', question, options?, answer, correctText, explanation, speakText?}
-// opts.scope: 'all'（依程度）| 'learned'（已學習過）| 'today'（今天已學習過）
-// opts.learnedSet / learnedTodaySet：單字 id Set；opts.completedSet / completedTodaySet：文法章節 id Set
+// opts.scope: 'all'（依程度）| 'learned'（已學習過）| 'today'（今天已學習過）| 'yesterday'（昨天學習過，隔天複習）
+// opts.learnedSet / learnedTodaySet / learnedYesterdaySet：單字 id Set；completed*Set：文法章節 id Set
 export function buildQuestions(type, level, count, opts = {}) {
   const scope = opts.scope || 'all';
   let pool = levelPool(level);
   if (scope === 'learned' && opts.learnedSet) pool = pool.filter((v) => opts.learnedSet.has(v.id));
   if (scope === 'today' && opts.learnedTodaySet) pool = pool.filter((v) => opts.learnedTodaySet.has(v.id));
+  if (scope === 'yesterday' && opts.learnedYesterdaySet) pool = pool.filter((v) => opts.learnedYesterdaySet.has(v.id));
   let byLevelGrammar = GRAMMAR_LESSONS.filter((l) => !level || level === 'All' || l.level === level);
   if (scope === 'learned' && opts.completedSet) byLevelGrammar = byLevelGrammar.filter((l) => opts.completedSet.has(l.id));
   if (scope === 'today' && opts.completedTodaySet) byLevelGrammar = byLevelGrammar.filter((l) => opts.completedTodaySet.has(l.id));
+  if (scope === 'yesterday' && opts.completedYesterdaySet) byLevelGrammar = byLevelGrammar.filter((l) => opts.completedYesterdaySet.has(l.id));
 
   const vocabEnZh = () => {
     const items = pickRandom(pool, count);
