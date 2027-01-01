@@ -11,8 +11,8 @@
 | 頁面 | 功能 |
 |---|---|
 | 首頁 Home | 歡迎與程度、今日學習計畫（單字/文法/測驗/聽力目標進度）、累積單字與收藏數、最近測驗、每日推薦單字、快捷入口 |
-| 單字 Vocabulary | 203 個單字（5 程度 × 10 主題），翻卡、發音、收藏、標記已學習、搜尋與程度/主題篩選 |
-| 文法 Grammar | 22 堂課程（基礎 7 / 中級 8 / 進階 7），規則、例句、常見錯誤、重點整理、章節練習、完成標記 |
+| 單字 Vocabulary | 246 個單字（5 程度 × 10 主題，每個標示 CEFR 程度），翻卡、發音、收藏、標記已學習、搜尋與程度/主題篩選 |
+| 文法 Grammar | 26 堂課程（基礎 8 / 中級 10 / 進階 8），規則、例句、常見錯誤、重點整理、章節練習、完成標記 |
 | 測驗 Quiz | 英翻中、中翻英、拼字、文法、填空、聽力、隨機綜合；即時判題與中文解析、成績保存、錯題本與錯題重練 |
 | 聽力 Listening | 單字/句子/對話聽力、聽音選答案、英文聽寫；Web Speech API 語音、0.75–1.5 倍速、顯示/隱藏文字 |
 | 學習紀錄 Progress | 累積單字/收藏/文法/測驗次數、平均正確率、學習時間與天數、每日/每週圖表、正確率圖、完成度圓餅圖、各程度進度、錯題本 |
@@ -44,7 +44,7 @@ npm run preview  # 預覽建置結果
 src/
 ├── components/   Navbar / Sidebar / WordCard / QuizCard / ProgressChart / CommonComponents
 ├── pages/        Home / Vocabulary / Grammar / Quiz / Listening / Progress / Settings
-├── data/         vocabulary.js / grammar.js / quiz.js / listening.js
+├── data/         vocabulary.js / grammar.js / quiz.js / listening.js / sources.js（教材來源與授權紀錄）
 ├── hooks/        useLearningState.jsx（全域學習狀態 + LocalStorage 同步）
 ├── utils/        storage.js / speech.js / statistics.js
 ├── App.jsx / main.jsx / index.css
@@ -61,6 +61,13 @@ src/
 4. 部署完成後，網站網址為 `https://shuwei1212.github.io/English/`。
 
 若 Repository 改名，請同步修改 `vite.config.js` 中的 `base`（改成 `/<新的 repo 名稱>/`）。
+
+## 教材來源
+
+- 單字、文法、例句、聽力與測驗題目均為本專案原創編寫，未複製任何字典定義、詞表或例句。
+- 選字與程度規劃參考 CEFR／Oxford 分級概念；每個單字標示的 CEFR 為本站五程度的對照近似值（Beginner=A1 … Advanced=C1），非官方 Oxford 分級。
+- 文法章節分類參考公開教育資源（如 British Council）的教學架構，解說文字為自行撰寫。
+- 未使用 Tatoeba 等 CC BY 資料，故無額外署名義務；完整來源與授權紀錄見 `src/data/sources.js`，設定頁也有「教材來源與授權」區塊。
 
 ## 資料說明
 

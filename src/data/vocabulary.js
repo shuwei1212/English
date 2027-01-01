@@ -264,10 +264,19 @@ export const THEME_ZH = {
   Technology: '科技', Business: '商務', Nature: '自然', Health: '健康', Sports: '運動', Entertainment: '娛樂',
 };
 
+// CEFR 對照為學習規劃參考的近似標示（依本站五個程度對應），非 Oxford 官方分級，詳見 sources.js
+export const LEVEL_TO_CEFR = {
+  Beginner: 'A1',
+  Elementary: 'A2',
+  Intermediate: 'B1',
+  'Upper-Intermediate': 'B2',
+  Advanced: 'C1',
+};
+
 export const VOCABULARY = RAW.map((w, i) => ({
   id: `w${i + 1}`,
   word: w[0], chinese: w[1], ipa: w[2], partOfSpeech: w[3],
-  level: w[4], theme: w[5], example: w[6], exampleZh: w[7],
+  level: w[4], cefr: LEVEL_TO_CEFR[w[4]], theme: w[5], example: w[6], exampleZh: w[7],
 }));
 
 export function vocabByLevel(level) { return VOCABULARY.filter((v) => v.level === level); }

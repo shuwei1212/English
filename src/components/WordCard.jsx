@@ -19,8 +19,9 @@ export default function WordCard({ word }) {
         {/* 正面：單字 */}
         <div className="flip-face flex cursor-pointer flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition hover:border-brand-300" onClick={() => setFlipped(true)}>
           <div className="flex items-start justify-between">
-            <span className="flex gap-1.5">
+            <span className="flex flex-wrap gap-1.5">
               <LevelBadge level={word.level} />
+              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">CEFR {word.cefr}</span>
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500">{THEME_ZH[word.theme] || word.theme}</span>
             </span>
             <button onClick={(e) => { e.stopPropagation(); toggleFavorite(word.id); }} aria-label="收藏"

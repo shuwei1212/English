@@ -4,6 +4,7 @@ import { useStore } from '../hooks/useLearningState.jsx';
 import { LEVELS, LEVEL_ZH, storageSizeBytes } from '../utils/storage.js';
 import { totalStudyMinutes, studyDayCount } from '../utils/statistics.js';
 import { PageHeader, Modal, btnPrimary, btnGhost, btnDanger, inputCls, selectCls } from '../components/CommonComponents.jsx';
+import { SOURCES } from '../data/sources.js';
 
 export default function Settings() {
   const { state, updateSettings, exportData, importData, clearRecords, resetSettings } = useStore();
@@ -114,6 +115,23 @@ export default function Settings() {
             <button onClick={() => fileRef.current?.click()} className={btnGhost}><Upload size={16} /> 匯入 JSON 資料</button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={onFile} />
           </div>
+        </section>
+
+        <section className="rounded-2xl bg-white p-6 shadow-card lg:col-span-2">
+          <h2 className="font-bold text-slate-800">教材來源與授權</h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-400">本站教材均為原創編寫；CEFR 程度為學習規劃參考的近似標示。完整紀錄維護於 `src/data/sources.js`。</p>
+          <ul className="mt-4 space-y-3">
+            {SOURCES.map((src) => (
+              <li key={src.id} className="rounded-xl bg-slate-50 px-4 py-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-bold text-slate-800">{src.name}</span>
+                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">{src.type}</span>
+                </div>
+                <div className="mt-1 text-xs text-slate-500">作者／來源：{src.author} · 授權：{src.license}</div>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{src.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="rounded-2xl border border-red-100 bg-white p-6 shadow-card">
