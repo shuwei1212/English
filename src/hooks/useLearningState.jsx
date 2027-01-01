@@ -32,6 +32,8 @@ export function StoreProvider({ children }) {
     learnedSet: new Set(state.learnedWords),
     favoriteSet: new Set(state.favoriteWords),
     completedSet: new Set(state.completedGrammar),
+    learnedTodaySet: new Set(Object.entries(state.learnedAt || {}).filter(([, d]) => d === dateKey()).map(([id]) => id)),
+    completedTodaySet: new Set(Object.entries(state.completedGrammarAt || {}).filter(([, d]) => d === dateKey()).map(([id]) => id)),
 
     updateSettings(patch) { mutate((s) => { s.settings = { ...s.settings, ...patch }; return s; }); },
 
@@ -46,8 +48,14 @@ export function StoreProvider({ children }) {
     toggleLearned(id) {
       const wasLearned = stateRef.current.learnedWords.includes(id);
       mutate((s) => {
-        s.learnedWords = s.learnedWords.includes(id)
-          ? s.learnedWords.filter((x) => x !== id) : [...s.learnedWords, id];
+        s.learnedAt = s.learnedAt || {};
+        if (s.learnedWords.includes(id)) {
+          s.learnedWords = s.learnedWords.filter((x) => x !== id);
+          delete s.learnedAt[id];
+        } else {
+          s.learnedWords = [...s.learnedWords, id];
+          s.learnedAt[id] = dateKey();
+        }
         return s;
       });
       if (!wasLearned) addActivity({ newWords: 1 });
@@ -55,13 +63,23 @@ export function StoreProvider({ children }) {
 
     markLearned(id) {
       if (stateRef.current.learnedWords.includes(id)) return;
-      mutate((s) => { if (!s.learnedWords.includes(id)) s.learnedWords = [...s.learnedWords, id]; return s; });
+      mutate((s) => {
+        if (!s.learnedWords.includes(id)) s.learnedWords = [...s.learnedWords, id];
+        s.learnedAt = s.learnedAt || {};
+        s.learnedAt[id] = dateKey();
+        return s;
+      });
       addActivity({ newWords: 1 });
     },
 
     completeGrammar(id) {
       if (stateRef.current.completedGrammar.includes(id)) return;
-      mutate((s) => { if (!s.completedGrammar.includes(id)) s.completedGrammar = [...s.completedGrammar, id]; return s; });
+      mutate((s) => {
+        if (!s.completedGrammar.includes(id)) s.completedGrammar = [...s.completedGrammar, id];
+        s.completedGrammarAt = s.completedGrammarAt || {};
+        s.completedGrammarAt[id] = dateKey();
+        return s;
+      });
       addActivity({ grammarDone: 1 });
     },
 

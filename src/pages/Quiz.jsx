@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, RotateCcw, Volume2, CheckCircle2, XCircle, Trophy, BookX, ChevronRight } from 'lucide-react';
 import { buildQuestions, QUIZ_TYPES } from '../data/quiz.js';
+import { VOCABULARY } from '../data/vocabulary.js';
+import { GRAMMAR_LESSONS } from '../data/grammar.js';
 import { LEVELS, LEVEL_ZH } from '../utils/storage.js';
 import { useStore } from '../hooks/useLearningState.jsx';
 import { speak, stopSpeech } from '../utils/speech.js';
@@ -16,6 +18,7 @@ export default function Quiz() {
   const [mode, setMode] = useState('setup'); // setup | playing | result
   const [type, setType] = useState('vocab-en-zh');
   const [level, setLevel] = useState(state.settings.level);
+  const [scope, setScope] = useState('all'); // all | learned | today
   const [count, setCount] = useState(10);
   const [questions, setQuestions] = useState([]);
   const [idx, setIdx] = useState(0);
@@ -37,7 +40,33 @@ export default function Quiz() {
     setResults([]); setQuizTypeLabel(label); setFromWrong(isWrong); setMode('playing');
   };
 
-  const startNormal = () => start(buildQuestions(type, level, count), `${TYPE_LABEL[type]} · ${level}`);
+  const scopeOpts = {
+    scope,
+    learnedSet: store.learnedSet,
+    learnedTodaySet: store.learnedTodaySet,
+    completedSet: store.completedSet,
+    completedTodaySet: store.completedTodaySet,
+  };
+  const SCOPE_LABEL = { all: '全部單字', learned: '已學習過', today: '今天已學習過' };
+
+  // 目前選擇（題型＋程度）下各範圍可用題目數，顯示在設定區並控制開始按鈕
+  const poolCount = (() => {
+    if (type === 'grammar') {
+      const lessons = GRAMMAR_LESSONS.filter((l) => level === 'All' || l.level === level);
+      if (scope === 'learned') return lessons.filter((l) => store.completedSet.has(l.id)).reduce((a, l) => a + l.exercises.length, 0);
+      if (scope === 'today') return lessons.filter((l) => store.completedTodaySet.has(l.id)).reduce((a, l) => a + l.exercises.length, 0);
+      return lessons.reduce((a, l) => a + l.exercises.length, 0);
+    }
+    const pool = VOCABULARY.filter((v) => level === 'All' || v.level === level);
+    if (scope === 'learned') return pool.filter((v) => store.learnedSet.has(v.id)).length;
+    if (scope === 'today') return pool.filter((v) => store.learnedTodaySet.has(v.id)).length;
+    return pool.length;
+  })();
+
+  const startNormal = () => start(
+    buildQuestions(type, level, count, scopeOpts),
+    `${TYPE_LABEL[type]} · ${level}${scope !== 'all' ? ` · ${SCOPE_LABEL[scope]}` : ''}`,
+  );
   const startWrong = () => {
     const qs = state.wrongBook.map((w) => ({
       key: w.key, kind: w.kind || 'choice', type: w.type, question: w.question,
@@ -111,12 +140,37 @@ export default function Quiz() {
                 {LEVELS.map((l) => <option key={l} value={l}>{l}（{LEVEL_ZH[l]}）</option>)}
               </select>
             </label>
+            <div className="mt-4">
+              <span className="block text-sm font-medium text-slate-600">題目範圍</span>
+              <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+                {[
+                  { id: 'all', label: '全部單字' },
+                  { id: 'learned', label: type === 'grammar' ? '已完成章節' : '已學習過' },
+                  { id: 'today', label: type === 'grammar' ? '今天完成' : '今天學習過' },
+                ].map((o) => (
+                  <button key={o.id} onClick={() => setScope(o.id)}
+                    className={`rounded-lg px-2 py-2 text-xs font-bold transition active:scale-95 ${scope === o.id ? 'bg-brand-600 text-white shadow' : 'text-slate-600 hover:bg-white'}`}>{o.label}</button>
+                ))}
+              </div>
+              <p className="mt-1.5 text-xs text-slate-400">
+                {scope === 'all' && `依上方程度出題（${level === 'All' ? '全部程度' : level}）`}
+                {scope === 'learned' && (type === 'grammar' ? `只考已完成章節的練習題（此程度共 ${poolCount} 題）` : `只考你已標記學習過的單字（此程度共 ${poolCount} 個）`)}
+                {scope === 'today' && (type === 'grammar' ? `只考今天完成的章節（共 ${poolCount} 題）` : `只考今天標記學習過的單字（共 ${poolCount} 個）`)}
+              </p>
+            </div>
             <label className="mt-4 block text-sm font-medium text-slate-600">題目數量
               <select value={count} onChange={(e) => setCount(Number(e.target.value))} className={`${selectCls} mt-1.5`}>
                 {[5, 10, 15, 20, 30].map((n) => <option key={n} value={n}>{n} 題</option>)}
               </select>
             </label>
-            <button onClick={startNormal} className={`${btnPrimary} mt-6 w-full justify-center py-3`}><Play size={17} /> 開始測驗</button>
+            <button onClick={startNormal} disabled={poolCount === 0} className={`${btnPrimary} mt-6 w-full justify-center py-3`}><Play size={17} /> 開始測驗</button>
+            {poolCount === 0 && (
+              <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-700">
+                {scope === 'today'
+                  ? '今天還沒有標記任何' + (type === 'grammar' ? '文法章節完成' : '單字為已學習') + '。先去單字頁或文法頁學習並標記，之後就能在這裡複習今天學過的內容。'
+                  : '這個程度還沒有已' + (type === 'grammar' ? '完成任何章節' : '學習過的單字') + '。先去學習並標記，或把範圍切回「全部單字」。'}
+              </p>
+            )}
             <div className="mt-6 border-t border-slate-100 pt-4">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700"><BookX size={16} className="text-red-500" /> 錯題本</span>

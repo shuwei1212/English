@@ -14,9 +14,16 @@ function distractors(item, pool, key, n = 3) {
 }
 
 // 每題格式：{kind:'choice'|'input'|'listen', question, options?, answer, correctText, explanation, speakText?}
-export function buildQuestions(type, level, count) {
-  const pool = levelPool(level);
-  const byLevelGrammar = GRAMMAR_LESSONS.filter((l) => !level || level === 'All' || l.level === level);
+// opts.scope: 'all'（依程度）| 'learned'（已學習過）| 'today'（今天已學習過）
+// opts.learnedSet / learnedTodaySet：單字 id Set；opts.completedSet / completedTodaySet：文法章節 id Set
+export function buildQuestions(type, level, count, opts = {}) {
+  const scope = opts.scope || 'all';
+  let pool = levelPool(level);
+  if (scope === 'learned' && opts.learnedSet) pool = pool.filter((v) => opts.learnedSet.has(v.id));
+  if (scope === 'today' && opts.learnedTodaySet) pool = pool.filter((v) => opts.learnedTodaySet.has(v.id));
+  let byLevelGrammar = GRAMMAR_LESSONS.filter((l) => !level || level === 'All' || l.level === level);
+  if (scope === 'learned' && opts.completedSet) byLevelGrammar = byLevelGrammar.filter((l) => opts.completedSet.has(l.id));
+  if (scope === 'today' && opts.completedTodaySet) byLevelGrammar = byLevelGrammar.filter((l) => opts.completedTodaySet.has(l.id));
 
   const vocabEnZh = () => {
     const items = pickRandom(pool, count);
@@ -58,7 +65,8 @@ export function buildQuestions(type, level, count) {
 
   const grammar = () => {
     const all = byLevelGrammar.flatMap((l) => l.exercises.map((e) => ({ ...e, lesson: l })));
-    return pickRandom(all.length ? all : GRAMMAR_LESSONS.flatMap((l) => l.exercises.map((e) => ({ ...e, lesson: l }))), count)
+    if (!all.length) return [];
+    return pickRandom(all, count)
       .map((e, i) => ({
         key: `gr-${i}-${e.lesson.id}`, kind: 'choice', type,
         question: e.question,
@@ -97,7 +105,7 @@ export function buildQuestions(type, level, count) {
   const random = () => {
     const kinds = ['vocab-en-zh', 'vocab-zh-en', 'spelling', 'grammar', 'fillblank', 'listening'];
     const per = Math.max(1, Math.ceil(count / kinds.length));
-    const mixed = kinds.flatMap((k) => buildQuestions(k, level, per));
+    const mixed = kinds.flatMap((k) => buildQuestions(k, level, per, opts));
     return pickRandom(mixed, count);
   };
 

@@ -20,9 +20,11 @@ export function defaultState() {
       speechRate: 1,
     },
     learnedWords: [],        // word id[]
+    learnedAt: {},           // {wordId: 'YYYY-MM-DD'} 標記已學習的日期（供測驗「今天已學習過」篩選；舊紀錄無日期者不在此表）
     favoriteWords: [],       // word id[]
     wrongBook: [],           // {key, question, correctAnswer, options, type, level, explanation, createdAt}
     completedGrammar: [],    // lesson id[]
+    completedGrammarAt: {},  // {lessonId: 'YYYY-MM-DD'}
     quizRecords: [],         // {id, date, type, level, total, correct, accuracy}
     listeningRecords: [],    // {id, date, seconds, kind}
     dailyStats: {},          // { 'YYYY-MM-DD': {newWords, grammarDone, quizAnswered, listeningSeconds, studySeconds} }
@@ -59,13 +61,24 @@ export function validateState(raw) {
       }
     }
   }
+  const dateMap = (v) => {
+    const out = {};
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      for (const [k, val] of Object.entries(v)) {
+        if (typeof k === 'string' && typeof val === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(val)) out[k] = val;
+      }
+    }
+    return out;
+  };
   return {
     version: DATA_VERSION,
     settings: s,
     learnedWords: [...new Set(toArray(raw.learnedWords).filter((x) => typeof x === 'string'))],
+    learnedAt: dateMap(raw.learnedAt),
     favoriteWords: [...new Set(toArray(raw.favoriteWords).filter((x) => typeof x === 'string'))],
     wrongBook: toArray(raw.wrongBook).filter((x) => x && typeof x.question === 'string'),
     completedGrammar: [...new Set(toArray(raw.completedGrammar).filter((x) => typeof x === 'string'))],
+    completedGrammarAt: dateMap(raw.completedGrammarAt),
     quizRecords: toArray(raw.quizRecords).filter((x) => x && typeof x.date === 'string' && typeof x.total === 'number'),
     listeningRecords: toArray(raw.listeningRecords).filter((x) => x && typeof x.date === 'string'),
     dailyStats,
