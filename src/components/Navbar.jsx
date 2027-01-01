@@ -9,7 +9,7 @@ import { useStore } from '../hooks/useLearningState.jsx';
 export default function Navbar() {
   const { state } = useStore();
   const linkCls = ({ isActive }) =>
-    `flex min-w-[64px] flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[11px] font-medium transition ${
+    `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-medium transition ${
       isActive ? 'text-brand-700' : 'text-slate-500 hover:text-brand-600'}`;
 
   return (
@@ -30,11 +30,11 @@ export default function Navbar() {
       </header>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_12px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
-        <div className="flex items-stretch justify-around px-1 py-1.5">
+        <div className="flex items-stretch px-1 py-1.5">
           {NAV_ITEMS.map((it) => (
             <NavLink key={it.to} to={it.to} end={it.end} className={linkCls}>
               <it.icon size={21} />
-              <span>{it.label.split(' ')[0]}</span>
+              <span className="max-w-full truncate">{it.label.split(' ')[0]}</span>
             </NavLink>
           ))}
         </div>
