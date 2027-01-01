@@ -208,6 +208,42 @@ export const GRAMMAR_LESSONS = [
     ['建議/要求後：that + 主詞 + 原形動詞（不要加 s）'],
     [q('I wish I ___ a bird.',['am','were','was'],1,'虛擬語氣用 were。'),
      q('She suggested that he ___ early.',['goes','go','went'],1,'建議子句用原形 go。')]),
+
+  L('quantifiers','Quantifiers','量詞：some / any / much / many','Basic','Elementary',
+    '量詞用來修飾名詞的數量，有些只能用在可數名詞，有些只能用在不可數名詞。',
+    ['some：肯定句；any：否定句與疑問句','much：不可數名詞（much money）','many：可數名詞複數（many books）','a lot of：可數與不可數皆可','few / a few：可數；little / a little：不可數'],
+    [ex('I have some money in my wallet.','我錢包裡有一些錢。'), ex('There are many students in the classroom.','教室裡有很多學生。'), ex('Do you have any questions?','你有任何問題嗎？')],
+    ['I have many money.（money 不可數，用 much）','I don\'t have some money.（否定句用 any）'],
+    ['先判斷名詞可數還是不可數，再選 much 或 many'],
+    [q('How ___ water do you need?', ['many','much','some'],1,'water 不可數，用 much。'),
+     q('I don\'t have ___ money.', ['some','any','much of'],1,'否定句用 any。')]),
+
+  L('tag-questions','Tag Questions','附加問句','Intermediate','Intermediate',
+    '附加問句是加在句尾的簡短問句，用來確認事實或尋求認同，語氣是「...對嗎？」。',
+    ['肯定句尾加否定問句：You are ready, aren\'t you?','否定句尾加肯定問句：She doesn\'t smoke, does she?','動詞用 be 或助動詞，與主句保持一致','Let\'s 的附加問句用 shall we?'],
+    [ex('You like coffee, don\'t you?','你喜歡咖啡對嗎？'), ex('It is raining, isn\'t it?','正在下雨對嗎？'), ex('Let\'s go home, shall we?','我們回家吧，好嗎？')],
+    ['You are a student, are you?（肯定句尾應改用否定 aren\'t you）'],
+    ['主句肯定 → 問句否定；主句否定 → 問句肯定'],
+    [q('She can swim well, ___ she?', ['can','can\'t','doesn\'t'],1,'主句肯定，附加問句用否定 can\'t。'),
+     q('You don\'t know him, ___ you?', ['don\'t','do','are'],1,'主句否定，附加問句用肯定 do。')]),
+
+  L('phrasal-verbs','Phrasal Verbs','片語動詞','Intermediate','Intermediate',
+    '片語動詞是動詞 + 介詞/副詞的組合，整體意思常常不同於個別單字，日常口語非常常用。',
+    ['turn off = 關閉；look after = 照顧；get up = 起床','可分片語動詞：受詞是代名詞時，要放在動詞與小詞之間（turn it off）','不可分片語動詞：受詞必須放在後面（look after the baby）','時態變化跟主動詞走：turned off, looking after'],
+    [ex('Please turn off the light.','請關燈。'), ex('She looks after her younger brother.','她照顧她的弟弟。'), ex('We got up early to catch the train.','我們早起趕火車。')],
+    ['Please turn off it.（代名詞應放在中間：turn it off）','He looked the baby after.（不可分片語動詞受詞在後）'],
+    ['代名詞作受詞時，記得插在中間'],
+    [q('Turn ___ the TV, please.', ['off','up it','off it'],2,'turn off 為可分片語動詞，it 放在中間。'),
+     q('I need to look ___ my cat this weekend.', ['after','up','for'],0,'look after = 照顧。')]),
+
+  L('causative-verbs','Causative Verbs','使役動詞','Advanced','Advanced',
+    '使役動詞表示「讓某人做某事」，隨著不同動詞，後面的句型也不同。',
+    ['make / let / have + 人 + 原形動詞：make us repeat','get + 人 + to + 原形動詞：get him to go','have + 物 + 過去分詞（被動使役）：have my hair cut（讓人幫我剪頭髮）','除了 get 之外，使役動詞後面都不加 to'],
+    [ex('The teacher made us repeat the sentence.','老師要我們重複那個句子。'), ex('I had my hair cut yesterday.','我昨天去剪了頭髮。'), ex('Let me help you carry the box.','讓我幫你搬這箱子。')],
+    ['The teacher made us to repeat.（make 後不加 to）','I had my hair cutted.（cut 的過去分詞仍是 cut）'],
+    ['make / let / have 後面直接接原形動詞'],
+    [q('She got him ___ the door.', ['open','to open','opened'],1,'get + 人 + to V。'),
+     q('We had the car ___.', ['repair','repaired','to repair'],1,'have + 物 + 過去分詞。')]),
 ];
 
 export function lessonsByCategory(cat) { return GRAMMAR_LESSONS.filter((l) => l.category === cat); }

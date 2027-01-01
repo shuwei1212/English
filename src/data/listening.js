@@ -18,6 +18,14 @@ export const SENTENCES = [
   { id: 's16', level: 'Advanced', en: 'Continuous investment in research drives technological innovation.', zh: '持續投資研究能推動科技創新。' },
   { id: 's17', level: 'Advanced', en: 'Biodiversity is essential for a resilient ecosystem.', zh: '生物多樣性對有韌性的生態系至關重要。' },
   { id: 's18', level: 'Advanced', en: 'A comprehensive diagnosis helps doctors choose proper therapy.', zh: '全面性的診斷能幫助醫生選擇合適的療法。' },
+  { id: 's19', level: 'Beginner', en: 'Please open the window in the kitchen.', zh: '請打開廚房的窗戶。' },
+  { id: 's20', level: 'Beginner', en: 'We played on the beach all afternoon.', zh: '我們整個下午都在海灘玩。' },
+  { id: 's21', level: 'Elementary', en: 'Take an umbrella with you; it may rain.', zh: '帶把傘吧，可能會下雨。' },
+  { id: 's22', level: 'Elementary', en: 'My grandmother lives in a small village.', zh: '我奶奶住在一個小村莊。' },
+  { id: 's23', level: 'Intermediate', en: 'Please allow me to explain the schedule.', zh: '請允許我說明這份時間表。' },
+  { id: 's24', level: 'Intermediate', en: 'Avoid eating too much sugar before bed.', zh: '睡前避免吃太多糖。' },
+  { id: 's25', level: 'Upper-Intermediate', en: 'Teachers encourage students to ask questions in class.', zh: '老師鼓勵學生在課堂上提問。' },
+  { id: 's26', level: 'Advanced', en: 'Do not hesitate to acknowledge your mistake.', zh: '不要猶豫，承認你的錯誤。' },
 ];
 
 export const CONVERSATIONS = [
@@ -70,6 +78,24 @@ export const CONVERSATIONS = [
       { speaker: 'Professor', en: 'Sustainable development requires cooperation across borders.', zh: '可持續發展需要跨國合作。' },
       { speaker: 'Student', en: 'Consequently, governments must invest in renewable energy.', zh: '因此，政府必須投資再生能源。' },
       { speaker: 'Professor', en: 'Exactly. Biodiversity and the economy depend on it.', zh: '沒錯。生物多樣性和經濟都依賴這一點。' },
+    ],
+  },
+  {
+    id: 'c7', level: 'Elementary', title: 'At the Bookstore（書店）',
+    lines: [
+      { speaker: 'Clerk', en: 'Good afternoon! Can I help you?', zh: '午安！需要什麼幫忙嗎？' },
+      { speaker: 'Ben', en: 'Yes, I am looking for a dictionary.', zh: '有的，我在找一本字典。' },
+      { speaker: 'Clerk', en: 'The dictionaries are on the second shelf.', zh: '字典在第二層書架上。' },
+      { speaker: 'Ben', en: 'Thank you very much.', zh: '非常謝謝。' },
+    ],
+  },
+  {
+    id: 'c8', level: 'Upper-Intermediate', title: 'Planning a Study Trip（規劃留學之旅）',
+    lines: [
+      { speaker: 'Ms. Lee', en: 'You should attend the language school to improve your English.', zh: '你應該去語言學校進修來提升英文。' },
+      { speaker: 'Paul', en: 'That sounds perfect. I promise to study hard every day.', zh: '聽起來很棒，我保證每天認真讀書。' },
+      { speaker: 'Ms. Lee', en: 'Do not hesitate to ask your teachers for help.', zh: '有問題不要猶豫，直接問老師。' },
+      { speaker: 'Paul', en: 'I will. Thank you for encouraging me.', zh: '我會的，謝謝你的鼓勵。' },
     ],
   },
 ];
