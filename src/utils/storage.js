@@ -26,6 +26,7 @@ export function defaultState() {
     quizRecords: [],         // {id, date, type, level, total, correct, accuracy}
     listeningRecords: [],    // {id, date, seconds, kind}
     dailyStats: {},          // { 'YYYY-MM-DD': {newWords, grammarDone, quizAnswered, listeningSeconds, studySeconds} }
+    dailyWordsDefaultMigrated: true, // 新使用者預設已是 25，不需遷移
     createdAt: new Date().toISOString(),
   };
 }
@@ -68,6 +69,7 @@ export function validateState(raw) {
     quizRecords: toArray(raw.quizRecords).filter((x) => x && typeof x.date === 'string' && typeof x.total === 'number'),
     listeningRecords: toArray(raw.listeningRecords).filter((x) => x && typeof x.date === 'string'),
     dailyStats,
+    dailyWordsDefaultMigrated: raw.dailyWordsDefaultMigrated === true,
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
   };
 }
@@ -88,6 +90,12 @@ export function loadState() {
       // 資料損壞或版本不符：備份原始字串後還原預設值，不讓網站白畫面
       try { localStorage.setItem(STORAGE_KEY + ':corrupted-backup', raw); } catch { /* ignore */ }
       return defaultState();
+    }
+    // 一次性遷移：舊預設值 20 的存量設定升為新預設 25；遷移後使用者自行改回 20 不會被改回來
+    if (!valid.dailyWordsDefaultMigrated) {
+      if (valid.settings.dailyWords === 20) valid.settings.dailyWords = 25;
+      valid.dailyWordsDefaultMigrated = true;
+      saveState(valid);
     }
     return valid;
   } catch {
