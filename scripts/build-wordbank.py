@@ -133,7 +133,7 @@ def pick_chinese(word, index, freq):
     seen = set()
     for f in forms:
         for trad, pos, order in index.get(f, []):
-            if trad in seen or pos > 1:
+            if trad in seen or pos > 2:
                 continue
             seen.add(trad)
             fr = freq.get(trad, 0)
@@ -142,10 +142,10 @@ def pick_chinese(word, index, freq):
     if not scored:
         return None
     scored.sort()
-    _, _, _, trad, fr = scored[0]
-    if len(trad) >= 2 and fr >= 5:
+    _, pos, _, trad, fr = scored[0]
+    if len(trad) >= 2 and ((pos == 0 and fr >= 3) or (pos <= 2 and fr >= 20)):
         return trad
-    if len(trad) == 1 and fr >= 100:
+    if len(trad) == 1 and pos == 0 and fr >= 100:
         return trad
     return None
 
@@ -203,17 +203,17 @@ def drop_inflections(rows, existing):
             bases.add(w[:-3] + "y")
         if w.endswith("ed") and len(w) > 3:
             bases.add(w[:-2]); bases.add(w[:-1]); bases.add(w[:-2] + "e")
+            if len(w) > 4 and w[-3] == w[-4]:  # stopped -> stop（去重字尾）
+                bases.add(w[:-3])
         if w.endswith("ing") and len(w) > 4:
             bases.add(w[:-3]); bases.add(w[:-3] + "e")
+            if len(w) > 5 and w[-4] == w[-5]:  # getting -> get, running -> run
+                bases.add(w[:-4])
         if w in IRREGULAR_BASE:
             bases.add(IRREGULAR_BASE[w])
         drop = False
         for b in bases:
-            if b in kept_words:
-                drop = True
-            elif b in rank_by_word and rank_by_word[b] < rank:
-                drop = True
-            elif b in STOPWORDS:
+            if b in kept_words or b in rank_by_word or b in STOPWORDS:
                 drop = True
         if drop:
             continue
@@ -310,11 +310,16 @@ def main():
     print(f"cmn ngram types: {len(freq)}")
 
     # 人工校正覆寫：自動對照對少數高頻多義詞不精確，逐一改用本站編寫並另行標示來源
-    OVERRIDES = {
+    OVERRIDES = {}
+    _ov_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "chinese-overrides.json")
+    if os.path.exists(_ov_path):
+        with open(_ov_path, encoding="utf-8") as _f:
+            OVERRIDES.update(json.load(_f))
+    OVERRIDES.update({
         "yeah": "是的", "wife": "妻子", "you": "你", "cut": "切", "afraid": "害怕",
         "smoke": "煙", "correct": "正確的", "hot": "熱的", "advice": "建議",
         "pull": "拉", "animals": "動物", "moved": "移動",
-    }
+    })
 
     entries = []
     for rank, word in candidates:
