@@ -259,8 +259,9 @@ def build_tatoeba(per_level=12):
 
     # 人工審核黑名單（英文或中文錯誤/不自然，逐句確認後剔除）：
     # 518931 iPhone 那句中文誤譯為「蘋果」；1463235 英文不合文法；406015 英文不自然；
-    # 274335 中翻過度意譯；954916 中譯遺漏 e-book revolution；11272863 片語 coming out of the closet 未譯出原意
-    BLOCKLIST = {"518931", "1463235", "406015", "274335", "954916", "11272863"}
+    # 274335 中翻過度意譯；954916 中譯遺漏 e-book revolution；11272863 片語 coming out of the closet 未譯出原意；
+    # 4152332 奇怪比喻句不適合初級；4736966 中譯主詞錯誤（他們/我們）；6339483 英文不合文法；2435915 Apple 公司名簡稱易誤解
+    BLOCKLIST = {"518931", "1463235", "406015", "274335", "954916", "11272863", "4152332", "4736966", "6339483", "2435915"}
     candidates = []
     seen = set(excluded)
     seen_zh = set()
@@ -331,8 +332,13 @@ def build_tatoeba(per_level=12):
         from opencc import OpenCC
         conv = OpenCC("s2t")
         for s in selected:
-            # s2t 是通用繁體，裏為其中一種寫法；本站用字統一為台灣慣用的裡（同義字形調整，非改譯）
-            s["zh"] = conv.convert(s["zh"]).replace("裏", "裡")
+            # s2t 是通用繁體：裏->裡、喫->吃 為同義字形調整（非改譯），符合台灣慣用字
+            zh = conv.convert(s["zh"]).replace("裏", "裡").replace("喫", "吃")
+            if zh.endswith("."):
+                zh = zh[:-1] + "。"
+            if zh and zh[-1] not in "。！？…」』":
+                zh += "。"
+            s["zh"] = zh
         converted = True
     except Exception as e:
         print(f"opencc unavailable ({e}); keeping cmn as-is")
