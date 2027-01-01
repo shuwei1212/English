@@ -11,7 +11,7 @@
 | 頁面 | 功能 |
 |---|---|
 | 首頁 Home | 歡迎與程度、今日學習計畫（單字/文法/測驗/聽力目標進度）、累積單字與收藏數、最近測驗、每日推薦單字、快捷入口 |
-| 單字 Vocabulary | 467 個單字（5 程度 × 10 主題，每個標示 CEFR 程度），翻卡、發音、收藏、標記已學習、搜尋與程度/主題篩選 |
+| 單字 Vocabulary | 467 個核心單字（5 程度 × 10 主題，每個標示 CEFR 程度），翻卡、發音、收藏、標記已學習、搜尋與程度/主題篩選；另有 3,590 詞擴充詞庫（Linguabase CC0 排名分國小/國中/高中/升學衝刺階段，中文對照 CC-CEDICT CC BY-SA 自動對照、例句 Tatoeba CC BY，音標待補） |
 | 文法 Grammar | 32 堂課程（基礎 9 / 中級 15 / 進階 8），規則、例句、常見錯誤、重點整理、章節練習、完成標記 |
 | 測驗 Quiz | 英翻中、中翻英、拼字、文法、填空、聽力、隨機綜合；即時判題與中文解析、成績保存、錯題本與錯題重練 |
 | 聽力 Listening | 單字/句子/對話聽力、聽音選答案、英文聽寫；Web Speech API 語音、0.75–1.5 倍速、顯示/隱藏文字；含 200 句 Tatoeba（CC BY 2.0 FR）英中句子，逐句署名 |
@@ -69,6 +69,7 @@ src/
 - 文法章節分類參考公開教育資源（如 British Council）的教學架構，解說文字為自行撰寫。
 - Tatoeba 句子（CC BY 2.0 FR）：經 `scripts/build-public-materials.py` 自官方下載資料集篩選、去重與簡繁轉換後整合至聽力練習，每句在畫面顯示英文/中文作者署名與授權；音訊為個別授權，未下載使用。
 - Linguabase 詞彙（CC0）：以 `vocabulary.core` 熟悉度排名挑選候選詞形（`source: linguabase-cc0`），中文、CEFR 與例句由本站補寫，原始資料未提供的欄位不假裝存在。
+- 擴充詞庫（`scripts/build-wordbank.py`）：Linguabase 排名前 7,000 的詞（去核心已收錄與屈折形）依名次分 國小（≈300）／國中（≈2,000）／高中（≈4,500）／升學衝刺（≈7,000）四階段（本站估計，非官方課綱）；中文對照來自 CC-CEDICT（CC BY-SA 4.0）英文 gloss 反查並以 Tatoeba 中文語料詞頻把關，只收高頻主要義項，音標/詞性來源未提供故標示待補，例句來自 Tatoeba（CC BY 2.0 FR）。
 - WortUniversum（CC BY-SA）與 Wiktionary（CC BY-SA/GFDL）經評估後本輪未整合，理由記錄於 `src/data/sources.js`，設定頁也有「教材來源與授權」區塊。
 
 重新產生公開資料（需 Python 3，Tatoeba 完整流程另需 opencc 套件做簡繁轉換）：

@@ -10,7 +10,8 @@ import { PageHeader, StatCard, ProgressBar, QuickLink, LevelBadge } from '../com
 import { LEVEL_ZH } from '../utils/storage.js';
 
 export default function Home() {
-  const { state } = useStore();
+  const { state, learnedSet } = useStore();
+  const coreLearned = VOCABULARY.filter((v) => learnedSet.has(v.id)).length;
   const t = todayStats(state.dailyStats);
   const { dailyWords, dailyGrammar, dailyQuiz, dailyListeningMinutes } = state.settings;
   const listeningMin = Math.round((t.listeningSeconds || 0) / 60);
@@ -41,7 +42,7 @@ export default function Home() {
       )}
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={BookOpen} label="累積學習單字" value={`${state.learnedWords.length} / ${VOCABULARY.length}`} sub={VOCABULARY.length ? `完成率 ${Math.round((state.learnedWords.length / VOCABULARY.length) * 100)}%` : ''} />
+        <StatCard icon={BookOpen} label="累積學習單字" value={`${coreLearned} / ${VOCABULARY.length}`} sub={VOCABULARY.length ? `核心完成率 ${Math.round((coreLearned / VOCABULARY.length) * 100)}%（含擴充詞庫共 ${state.learnedWords.length} 個）` : ''} />
         <StatCard icon={Star} label="已收藏單字" value={state.favoriteWords.length} color="bg-amber-50 text-amber-600" />
         <StatCard icon={NotebookPen} label="完成文法課程" value={`${state.completedGrammar.length} / ${GRAMMAR_LESSONS.length}`} color="bg-violet-50 text-violet-600" />
         <StatCard icon={Clock3} label="累積學習時間" value={`${studyMin} 分鐘`} sub={`測驗 ${qt.attempts} 次 · 平均正確率 ${qt.accuracy}%`} color="bg-cyan-50 text-cyan-600" />

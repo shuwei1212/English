@@ -16,6 +16,7 @@ export default function Progress() {
   const { state, learnedSet, removeWrong, clearWrongBook } = useStore();
   const [confirmClear, setConfirmClear] = useState(false);
   const qt = quizTotals(state.quizRecords);
+  const coreLearned = VOCABULARY.filter((v) => learnedSet.has(v.id)).length;
   const days14 = lastNDays(14, state.dailyStats);
   const days7 = lastNDays(7, state.dailyStats);
   const accuracyData = [...state.quizRecords].slice(0, 12).reverse().map((r, i) => ({
@@ -36,7 +37,7 @@ export default function Progress() {
       <PageHeader title="學習紀錄 Progress" subtitle="所有數據都來自你的實際學習操作（保存在瀏覽器 LocalStorage）" />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={BookOpen} label="累積學習單字" value={`${state.learnedWords.length} / ${VOCABULARY.length}`} />
+        <StatCard icon={BookOpen} label="累積學習單字" value={`${coreLearned} / ${VOCABULARY.length}`} sub={`含擴充詞庫共 ${state.learnedWords.length} 個`} />
         <StatCard icon={Star} label="收藏單字數" value={state.favoriteWords.length} color="bg-amber-50 text-amber-600" />
         <StatCard icon={NotebookPen} label="完成文法課程" value={`${state.completedGrammar.length} / ${GRAMMAR_LESSONS.length}`} color="bg-violet-50 text-violet-600" />
         <StatCard icon={PenLine} label="測驗總次數" value={qt.attempts} sub={`平均正確率 ${qt.accuracy}%`} color="bg-emerald-50 text-emerald-600" />

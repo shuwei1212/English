@@ -66,6 +66,15 @@ export const SOURCES = [
       'Wiktionary dump 體積龐大且需逐條保留作者與授權、遵守相同方式分享，處理成本高；本輪未整合、未抓取頁面內容。若未來引入，將以官方 dump 為來源並逐條標示。',
   },
   {
+    id: 'cedict',
+    name: 'CC-CEDICT 中英對照（擴充詞庫中文對照，CC BY-SA 4.0）',
+    author: 'MDBG／CC-CEDICT 社群貢獻者',
+    type: '已使用',
+    license: 'CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）',
+    description:
+      '擴充詞庫的中文對照由英文 gloss 反查 CC-CEDICT 詞頭取得，僅收錄高頻主要義項對照（其餘標示待補），衍生部分同樣以 CC BY-SA 4.0 分享並保留本署名。原始資料：https://www.mdbg.net/chinese/dictionary?page=cc-cedict',
+  },
+  {
     id: 'web-speech',
     name: 'Web Speech API（瀏覽器語音合成）',
     author: '使用者瀏覽器內建功能',
