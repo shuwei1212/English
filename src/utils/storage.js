@@ -13,7 +13,7 @@ export function defaultState() {
     version: DATA_VERSION,
     settings: {
       level: 'Beginner',
-      dailyWords: 20,
+      dailyWords: 25,
       dailyGrammar: 1,
       dailyQuiz: 10,
       dailyListeningMinutes: 5,
@@ -39,7 +39,7 @@ export function validateState(raw) {
   const d = defaultState();
   const s = { ...d.settings, ...raw.settings };
   if (!LEVELS.includes(s.level)) s.level = 'Beginner';
-  s.dailyWords = clampInt(s.dailyWords, 1, 500, 20);
+  s.dailyWords = clampInt(s.dailyWords, 1, 500, 25);
   s.dailyGrammar = clampInt(s.dailyGrammar, 0, 50, 1);
   s.dailyQuiz = clampInt(s.dailyQuiz, 1, 500, 10);
   s.dailyListeningMinutes = clampInt(s.dailyListeningMinutes, 0, 480, 5);

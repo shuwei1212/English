@@ -155,7 +155,7 @@ export default function Settings() {
       </Modal>
 
       <Modal open={confirmReset} onClose={() => setConfirmReset(false)} title="重設個人設定？"
-        footer={<><button onClick={() => setConfirmReset(false)} className={btnGhost}>取消</button><button onClick={() => { resetSettings(); setConfirmReset(false); setMsg({ type: 'ok', text: '個人設定已重設為預設值（初級、每日 20 單字 / 1 文法 / 10 測驗 / 5 分鐘聽力）。' }); }} className={btnPrimary}>確定重設</button></>}>
+        footer={<><button onClick={() => setConfirmReset(false)} className={btnGhost}>取消</button><button onClick={() => { resetSettings(); setConfirmReset(false); setMsg({ type: 'ok', text: '個人設定已重設為預設值（初級、每日 25 單字 / 1 文法 / 10 測驗 / 5 分鐘聽力）。' }); }} className={btnPrimary}>確定重設</button></>}>
         程度將改回 Beginner，每日目標與發音速度恢復預設。已學習的單字、測驗成績等紀錄不受影響。
       </Modal>
 
