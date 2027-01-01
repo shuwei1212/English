@@ -53,9 +53,11 @@ src/
 
 ## GitHub Pages 部署
 
+採用「Deploy from a branch」模式：GitHub Actions 建置後，把 `dist/` 內容發佈到 `gh-pages` 分支，Pages 直接託管該分支的靜態檔案。
+
 1. 專案已設定 Vite `base: '/English/'`（build 時），頁面路由使用 `HashRouter`。
-2. 將程式碼 push 到 `main` 分支，`.github/workflows/deploy.yml` 會自動建置並部署。
-3. 首次部署前，請到 GitHub Repository 的 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。
+2. 將程式碼 push 到 `main` 分支，`.github/workflows/deploy.yml` 會自動建置並將成果推送到 `gh-pages` 分支。
+3. 在 GitHub Repository 的 **Settings → Pages → Build and deployment → Source** 選擇 **Deploy from a branch**，Branch 選擇 **`gh-pages`**、Folder **`/(root)`**，按 Save。
 4. 部署完成後，網站網址為 `https://shuwei1212.github.io/English/`。
 
 若 Repository 改名，請同步修改 `vite.config.js` 中的 `base`（改成 `/<新的 repo 名稱>/`）。
