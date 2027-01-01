@@ -11,10 +11,10 @@
 | 頁面 | 功能 |
 |---|---|
 | 首頁 Home | 歡迎與程度、今日學習計畫（單字/文法/測驗/聽力目標進度）、累積單字與收藏數、最近測驗、每日推薦單字、快捷入口 |
-| 單字 Vocabulary | 246 個單字（5 程度 × 10 主題，每個標示 CEFR 程度），翻卡、發音、收藏、標記已學習、搜尋與程度/主題篩選 |
+| 單字 Vocabulary | 282 個單字（5 程度 × 10 主題，每個標示 CEFR 程度），翻卡、發音、收藏、標記已學習、搜尋與程度/主題篩選 |
 | 文法 Grammar | 26 堂課程（基礎 8 / 中級 10 / 進階 8），規則、例句、常見錯誤、重點整理、章節練習、完成標記 |
 | 測驗 Quiz | 英翻中、中翻英、拼字、文法、填空、聽力、隨機綜合；即時判題與中文解析、成績保存、錯題本與錯題重練 |
-| 聽力 Listening | 單字/句子/對話聽力、聽音選答案、英文聽寫；Web Speech API 語音、0.75–1.5 倍速、顯示/隱藏文字 |
+| 聽力 Listening | 單字/句子/對話聽力、聽音選答案、英文聽寫；Web Speech API 語音、0.75–1.5 倍速、顯示/隱藏文字；含 60 句 Tatoeba（CC BY 2.0 FR）英中句子，逐句署名 |
 | 學習紀錄 Progress | 累積單字/收藏/文法/測驗次數、平均正確率、學習時間與天數、每日/每週圖表、正確率圖、完成度圓餅圖、各程度進度、錯題本 |
 | 設定 Settings | 程度、每日目標、發音速度、儲存狀態、JSON 匯出/匯入（版本驗證）、清除紀錄、重設設定 |
 
@@ -64,10 +64,19 @@ src/
 
 ## 教材來源
 
-- 單字、文法、例句、聽力與測驗題目均為本專案原創編寫，未複製任何字典定義、詞表或例句。
+- 單字、文法、例句、聽力對話與測驗題目主要為本專案原創編寫，未複製任何字典定義或詞表。
 - 選字與程度規劃參考 CEFR／Oxford 分級概念；每個單字標示的 CEFR 為本站五程度的對照近似值（Beginner=A1 … Advanced=C1），非官方 Oxford 分級。
 - 文法章節分類參考公開教育資源（如 British Council）的教學架構，解說文字為自行撰寫。
-- 未使用 Tatoeba 等 CC BY 資料，故無額外署名義務；完整來源與授權紀錄見 `src/data/sources.js`，設定頁也有「教材來源與授權」區塊。
+- Tatoeba 句子（CC BY 2.0 FR）：經 `scripts/build-public-materials.py` 自官方下載資料集篩選、去重與簡繁轉換後整合至聽力練習，每句在畫面顯示英文/中文作者署名與授權；音訊為個別授權，未下載使用。
+- Linguabase 詞彙（CC0）：以 `vocabulary.core` 熟悉度排名挑選候選詞形（`source: linguabase-cc0`），中文、CEFR 與例句由本站補寫，原始資料未提供的欄位不假裝存在。
+- WortUniversum（CC BY-SA）與 Wiktionary（CC BY-SA/GFDL）經評估後本輪未整合，理由記錄於 `src/data/sources.js`，設定頁也有「教材來源與授權」區塊。
+
+重新產生公開資料（需 Python 3，Tatoeba 完整流程另需 opencc 套件做簡繁轉換）：
+
+```bash
+python scripts/build-public-materials.py --linguabase   # Linguabase 候選詞（scripts/output/）
+python scripts/build-public-materials.py --tatoeba      # Tatoeba 英中配對 -> src/data/tatoebaSentences.js
+```
 
 ## 資料說明
 

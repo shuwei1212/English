@@ -256,6 +256,43 @@ const RAW = [
   ["scarce","稀缺的","/skɛrs/","adj.","Advanced","Nature","Clean water is scarce in some regions.","在某些地區，乾淨的水很稀缺。"],
   ["voluntary","自願的","/ˈvɑlənˌtɛri/","adj.","Advanced","Business","Participation is voluntary for all staff.","所有員工參加此活動都是自願的。"],
   ["reluctant","不情願的","/rɪˈlʌktənt/","adj.","Advanced","Daily Life","She was reluctant to leave.","她很不情願離開。"],
+  // ===== 第三批：詞形來自 Linguabase CC0 熟悉度候選，中文/CEFR/例句為本站編寫（source 欄標記）=====
+  ["yes","是的；好","/jɛs/","adv.","Beginner","Daily Life","Yes, I can help you.","好的，我可以幫你。","linguabase-cc0"],
+  ["bad","糟糕的；壞的","/bæd/","adj.","Beginner","Daily Life","The weather is bad today.","今天天氣很糟。","linguabase-cc0"],
+  ["eat","吃","/it/","v.","Beginner","Food","We eat lunch at noon.","我們中午吃午餐。","linguabase-cc0"],
+  ["bed","床；睡覺（go to bed）","/bɛd/","n.","Beginner","Daily Life","Go to bed early tonight.","今晚早點上床睡覺。","linguabase-cc0"],
+  ["today","今天","/təˈdeɪ/","adv.","Beginner","Daily Life","Today is Monday.","今天是星期一。","linguabase-cc0"],
+  ["dog","狗","/dɔɡ/","n.","Beginner","Daily Life","Our dog is very friendly.","我們的狗很友善。","linguabase-cc0"],
+  ["sad","難過的","/sæd/","adj.","Beginner","Daily Life","She felt sad after the movie.","看完電影後她覺得難過。","linguabase-cc0"],
+  ["buy","買","/baɪ/","v.","Beginner","Business","I buy vegetables every Saturday.","我每週六買蔬菜。","linguabase-cc0"],
+  ["love","愛；喜愛","/lʌv/","v.","Beginner","Daily Life","I love my family.","我愛我的家人。","linguabase-cc0"],
+  ["rain","雨","/reɪn/","n.","Beginner","Nature","The rain stopped at noon.","雨在中午停了。","linguabase-cc0"],
+  ["blue","藍色的","/blu/","adj.","Beginner","Daily Life","The sky is blue today.","今天天空是藍色的。","linguabase-cc0"],
+  ["night","夜晚","/naɪt/","n.","Beginner","Daily Life","Stars shine at night.","星星在夜晚閃爍。","linguabase-cc0"],
+  ["hat","帽子","/hæt/","n.","Beginner","Daily Life","He wears a hat in winter.","他冬天戴帽子。","linguabase-cc0"],
+  ["hear","聽見","/hɪr/","v.","Elementary","Daily Life","I can hear the music.","我聽得到音樂聲。","linguabase-cc0"],
+  ["really","真的；確實","/ˈriəli/","adv.","Elementary","Daily Life","I really like this song.","我真的很喜歡這首歌。","linguabase-cc0"],
+  ["sure","確定的","/ʃʊr/","adj.","Elementary","Daily Life","I am sure he will come.","我確信他會來。","linguabase-cc0"],
+  ["jump","跳","/dʒʌmp/","v.","Elementary","Sports","The cat can jump high.","這隻貓跳得很高。","linguabase-cc0"],
+  ["tomorrow","明天","/təˈmɑroʊ/","adv.","Elementary","Daily Life","We will travel tomorrow.","我們明天要去旅行。","linguabase-cc0"],
+  ["yesterday","昨天","/ˈjɛstɚˌdeɪ/","adv.","Elementary","Daily Life","I saw a movie yesterday.","我昨天看了一部電影。","linguabase-cc0"],
+  ["tired","疲倦的","/ˈtaɪɚd/","adj.","Elementary","Health","I feel tired after work.","下班後我覺得很累。","linguabase-cc0"],
+  ["speak","說話","/spik/","v.","Elementary","Education","Please speak slowly.","請說慢一點。","linguabase-cc0"],
+  ["listen","聽","/ˈlɪsən/","v.","Elementary","Education","Listen to the teacher carefully.","仔細聽老師說話。","linguabase-cc0"],
+  ["busy","忙碌的","/ˈbɪzi/","adj.","Elementary","Daily Life","She is busy with homework.","她忙著寫功課。","linguabase-cc0"],
+  ["easy","容易的","/ˈizi/","adj.","Elementary","Daily Life","This homework is easy.","這份功課很容易。","linguabase-cc0"],
+  ["brother","兄弟；哥哥","/ˈbrʌðɚ/","n.","Elementary","Daily Life","My brother is twelve years old.","我的弟弟十二歲。","linguabase-cc0"],
+  ["sister","姊妹；姊姊","/ˈsɪstɚ/","n.","Elementary","Daily Life","My sister likes to sing.","我姊姊喜歡唱歌。","linguabase-cc0"],
+  ["trip","旅行；旅程","/trɪp/","n.","Intermediate","Travel","Our trip to Kyoto was fun.","我們去京都的旅行很開心。","linguabase-cc0"],
+  ["weekend","週末","/ˌwikˈɛnd/","n.","Intermediate","Daily Life","We stay home on the weekend.","我們週末待在家裡。","linguabase-cc0"],
+  ["agree","同意","/əˈɡri/","v.","Intermediate","Business","I agree with your plan.","我同意你的計畫。","linguabase-cc0"],
+  ["lose","遺失；失去","/luz/","v.","Intermediate","Daily Life","Do not lose your ticket.","別弄丟你的票。","linguabase-cc0"],
+  ["calm","冷靜的","/kɑm/","adj.","Intermediate","Health","Keep calm and study hard.","保持冷靜，努力讀書。","linguabase-cc0"],
+  ["everyone","每個人","/ˈɛvriˌwʌn/","pron.","Intermediate","Education","Everyone in class passed the test.","班上每個人都通過了測驗。","linguabase-cc0"],
+  ["late","遲的；晚的","/leɪt/","adj.","Intermediate","Travel","The train is late again.","火車又晚點了。","linguabase-cc0"],
+  ["choose","選擇","/tʃuz/","v.","Intermediate","Daily Life","Please choose a color you like.","請選一個你喜歡的顏色。","linguabase-cc0"],
+  ["huge","巨大的","/hjudʒ/","adj.","Upper-Intermediate","Daily Life","The hall is huge.","這個大廳非常大。","linguabase-cc0"],
+  ["pain","疼痛","/peɪn/","n.","Upper-Intermediate","Health","He felt pain in his knee.","他的膝蓋感到疼痛。","linguabase-cc0"],
 ];
 
 export const THEMES = ['Daily Life', 'Food', 'Travel', 'Education', 'Technology', 'Business', 'Nature', 'Health', 'Sports', 'Entertainment'];
@@ -277,6 +314,8 @@ export const VOCABULARY = RAW.map((w, i) => ({
   id: `w${i + 1}`,
   word: w[0], chinese: w[1], ipa: w[2], partOfSpeech: w[3],
   level: w[4], cefr: LEVEL_TO_CEFR[w[4]], theme: w[5], example: w[6], exampleZh: w[7],
+  // source 第 9 欄為選填：未填表示本站原創整理；"linguabase-cc0" 表示詞形來自 Linguabase CC0 候選（中文/CEFR/例句為本站編寫）
+  source: w[8] || 'original',
 }));
 
 export function vocabByLevel(level) { return VOCABULARY.filter((v) => v.level === level); }

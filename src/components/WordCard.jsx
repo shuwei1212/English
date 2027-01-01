@@ -55,6 +55,9 @@ export default function WordCard({ word }) {
           <div className="mt-2 text-lg font-semibold text-brand-700">{word.chinese}</div>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">{word.example}</p>
           <p className="text-sm text-slate-500">{word.exampleZh}</p>
+          {word.source === 'linguabase-cc0' && (
+            <p className="mt-1 text-xs text-slate-400">詞形來源：Linguabase (CC0)；中文與例句為本站編寫</p>
+          )}
           <div className="mt-auto flex gap-2 pt-2" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => toggleLearned(word.id)}
               className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${isLearned ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-white text-brand-700 ring-1 ring-brand-300 hover:bg-brand-100'}`}>

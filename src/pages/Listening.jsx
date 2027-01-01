@@ -137,6 +137,7 @@ export default function Listening() {
                   <LevelBadge level={s.level} />
                   <p className="mt-2 font-medium text-slate-800">{showText[s.id] ? s.en : '🔊 聽完後再顯示英文，或點「顯示文字」'}</p>
                   <p className="text-sm text-slate-500">{showText[s.id] ? s.zh : ''}</p>
+                  {s.attribution && <p className="mt-1 text-xs text-slate-400">來源：{s.attribution}</p>}
                 </div>
                 <div className="flex gap-2">
                   <button onClick={() => setShowText((x) => ({ ...x, [s.id]: !x[s.id] }))} className={btnGhost}>{showText[s.id] ? <EyeOff size={16} /> : <Eye size={16} />} {showText[s.id] ? '隱藏文字' : '顯示文字'}</button>

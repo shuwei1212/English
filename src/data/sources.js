@@ -31,12 +31,39 @@ export const SOURCES = [
   },
   {
     id: 'tatoeba',
-    name: 'Tatoeba 例句資料庫',
-    author: 'Tatoeba 社群貢獻者',
-    type: '未使用',
-    license: '目前未使用',
+    name: 'Tatoeba 例句資料庫（已整合，CC BY 2.0 FR）',
+    author: 'Tatoeba 社群貢獻者（每句作者逐句保留於資料中）',
+    type: '已使用',
+    license: 'CC BY 2.0 FR（https://creativecommons.org/licenses/by/2.0/fr/）',
     description:
-      '本網站目前未使用 Tatoeba（CC BY）資料，因此無 CC BY 署名義務。若未來引入，必須在本頁補上資料來源、原作者與 CC BY 授權連結，並在網站畫面上顯示署名。',
+      '聽力句子中的 Tatoeba 條目（id 以 tb- 開頭）來自官方公開下載的 eng/cmn detailed TSV 與 links 資料集，經 scripts/build-public-materials.py 篩選、去重與簡繁轉換後整合。畫面上逐句顯示英文作者、中文作者與授權；音訊為個別授權，本站未下載使用任何音訊。',
+  },
+  {
+    id: 'linguabase',
+    name: 'Linguabase 詞彙熟悉度資料（已整合，CC0）',
+    author: 'Linguabase 專案（IDEA.org）',
+    type: '已使用',
+    license: 'CC0 1.0 公共領域（https://github.com/michaeldouma/linguabase）',
+    description:
+      '以 vocabulary.core 的熟悉度排名作為選字依據（source = linguabase-cc0 的單字）。原始資料不含中文、CEFR 與例句，這些欄位均為本站自行編寫，單字卡上會標示來源。',
+  },
+  {
+    id: 'wortuniversum',
+    name: 'WortUniversum 分級詞彙（CC BY-SA 4.0，評估後未整合）',
+    author: 'WortUniversum',
+    type: '未使用',
+    license: 'CC BY-SA 4.0（若引入，衍生資料須以相同方式分享）',
+    description:
+      '經查公開搜尋（GitHub 等）未找到可驗證授權與下載格式的公開資料集，因此本輪未整合，避免抓取授權不明內容；未來若取得官方資料集，須逐字保留來源與 BY-SA 標示後才可入庫。',
+  },
+  {
+    id: 'wiktionary',
+    name: 'Wiktionary（CC BY-SA / GFDL，評估後未整合）',
+    author: 'Wiktionary 社群貢獻者',
+    type: '未使用',
+    license: 'CC BY-SA / GFDL 雙授權',
+    description:
+      'Wiktionary dump 體積龐大且需逐條保留作者與授權、遵守相同方式分享，處理成本高；本輪未整合、未抓取頁面內容。若未來引入，將以官方 dump 為來源並逐條標示。',
   },
   {
     id: 'web-speech',
@@ -50,4 +77,4 @@ export const SOURCES = [
 ];
 
 export const SOURCES_NOTE =
-  '教材來源：單字、文法、例句、聽力與測驗均為本站原創編寫；程度分級僅參考 CEFR 架構（非官方分級）。未使用 Tatoeba 等 CC BY 資料，無需額外署名。完整紀錄見 src/data/sources.js。';
+  '教材來源：本站原創編寫的單字、文法與對話，及經授權整合的 Tatoeba 句子（CC BY 2.0 FR，逐句署名）與 Linguabase 詞形（CC0）；程度分級僅參考 CEFR 架構（非官方分級）。完整紀錄見 src/data/sources.js。';

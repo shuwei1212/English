@@ -1,5 +1,8 @@
 // 聽力內容：句子與對話（單字聽力直接使用 vocabulary 資料）
-export const SENTENCES = [
+// 句子分兩批：本站原創（ORIGINAL_SENTENCES）與 Tatoeba CC BY 2.0 FR 公開資料（tatoebaSentences.js，逐句保留作者署名）
+import { TATOEBA_SENTENCES } from './tatoebaSentences.js';
+
+const ORIGINAL_SENTENCES = [
   { id: 's1', level: 'Beginner', en: 'I get up at six every morning.', zh: '我每天早上六點起床。' },
   { id: 's2', level: 'Beginner', en: 'The weather is sunny today.', zh: '今天天氣晴朗。' },
   { id: 's3', level: 'Beginner', en: 'She likes apples and bananas.', zh: '她喜歡蘋果和香蕉。' },
@@ -26,6 +29,17 @@ export const SENTENCES = [
   { id: 's24', level: 'Intermediate', en: 'Avoid eating too much sugar before bed.', zh: '睡前避免吃太多糖。' },
   { id: 's25', level: 'Upper-Intermediate', en: 'Teachers encourage students to ask questions in class.', zh: '老師鼓勵學生在課堂上提問。' },
   { id: 's26', level: 'Advanced', en: 'Do not hesitate to acknowledge your mistake.', zh: '不要猶豫，承認你的錯誤。' },
+];
+
+export const SENTENCES = [
+  ...ORIGINAL_SENTENCES,
+  ...TATOEBA_SENTENCES.map((s) => ({
+    id: s.id,
+    level: s.level,
+    en: s.en,
+    zh: s.zh,
+    attribution: `Tatoeba #${s.tatoebaId}（英文作者 @${s.enAuthor}）／中文 #${s.transId}（作者 @${s.cmnAuthor}），CC BY 2.0 FR`,
+  })),
 ];
 
 export const CONVERSATIONS = [
